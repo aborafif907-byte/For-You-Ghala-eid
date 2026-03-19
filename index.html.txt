@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>رسائل خاصة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease;
+      text-align: center;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #page1 { background: linear-gradient(135deg, #ff9a9e, #fad0c4); color: white; }
+    #page2 { background: linear-gradient(135deg, #f6d365, #fda085); color: white; }
+    #page3 { background: linear-gradient(135deg, #667eea, #764ba2); color: white; overflow: hidden; }
+    #page4 { background: linear-gradient(135deg, #43cea2, #185a9d); color: white; overflow: hidden; }
+    /* تغيير لون الصفحة الخامسة لخلفية رايقة */
+    #page5 { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); color: white; overflow: hidden; }
+    .intro-text { font-size: 3em; letter-spacing: 2px; margin-bottom: 30px; }
+    .btn { padding: 12px 35px; border: none; border-radius: 30px; background: white; color: #ff5f7e; font-size: 1.2em; cursor: pointer; transition: transform 0.3s ease; margin-top: 20px; }
+    #page2 h1, #page3 h1, #page4 h1, #page5 h1 { font-size: 3em; margin-bottom: 40px; }
+    .buttons { display: flex; gap: 20px; }
+    #yesBtn { background: white; color: #ff5f7e; padding: 15px 50px; font-size: 1.4em; border-radius: 40px; border: none; cursor: pointer; transition: transform 0.3s ease; }
+    #noBtn { background: rgba(255,255,255,0.4); color: white; padding: 15px 35px; font-size: 1.2em; border-radius: 40px; border: none; cursor: pointer; }
+    #page3 p, #page4 p, #page5 p { font-size: 1.2em; line-height: 1.9; max-width: 600px; margin: 0 auto; }
+    .heart, .word { position: absolute; font-size: 1.5em; color: #ff5f7e; opacity: 0.9; animation: floatUp 5s linear infinite; }
+    @keyframes floatUp { 0% {transform: translateY(100vh) scale(0.8);} 50% {opacity: 1;} 100% {transform: translateY(-50vh) scale(1.2); opacity: 0;} }
+  </style>
+</head>
+<body>
+
+<div class="page" id="page1">
+  <div class="intro-text">
+    بما أني أرسلت لك ذا<br>
+    فيعني أنا ذااايب من كشختك
+  </div>
+  <button class="btn" onclick="goNextFromIntro()">Continue 🤍</button>
+</div>
+
+<div class="page hidden" id="page2">
+  <h1>ممكن دقيقة من وقتك؟ 🤍</h1>
+  <div class="buttons">
+    <button id="yesBtn" onclick="goPage3()">أكيد</button>
+    <button id="noBtn" onclick="makeYesBigger()">لا</button>
+  </div>
+</div>
+
+<div class="page hidden" id="page3">
+  <h1>عيد فطر مبارك 🌙</h1>
+  <p>
+    حبيت أقول لك كل عام وأنتِ بخير بطريقة مختلفة شوي.<br><br>
+   والمعذره عالقصور يابعد الدنيا انتي.<br><br>
+    وجودك يخلّي أي يوم أحلى،<br>
+   وصدقيني عيدي م يكمل بدونك.<br><br>
+    عيدك سعيد،<br>
+    وإن شاء الله كل أعيادك تكون احلى وأفضل وأجمل 🤍
+  </p>
+  <button class="btn" onclick="goPage4()">استمر 🤍</button>
+</div>
+
+<div class="page hidden" id="page4">
+  <h1>❣️عيدك سعيد حلّولي</h1>
+  <p>
+    وحبيت أقول لك شكراً على وجودك معي خلال رمضان ✨<br><br>
+    بدونك والله يومي م يكتمل، وكل لحظة تمر معك لها طعم خاص.<br><br>
+    محظوظ لكل ثانيه قضيتها معك،<br>
+    وأتمنى انك تدومي لي ويكون ايامك سعادة لا حزن 🤍
+  </p>
+  <button class="btn" onclick="goPage5()">استمر 🤍</button>
+</div>
+
+<!-- الصفحة الخامسة: إهداء أغنية مع كلمات طائرة -->
+<div class="page hidden" id="page5">
+  <h1>🎵 إهداء أغنية للكوين غلا</h1>
+  <p>
+    <a id="songLink" href="https://youtu.be/31mQgMPUdo0?si=O-mbYdy5YAtQlQZ_" target="_blank" style="color:white; text-decoration: underline;">اضغط هنا لتشغيل الأغنية</a>
+  </p>
+</div>
+
+<script>
+const words = ["أحبك", "أعشقك", "أهواك", "أموت فيك", "أفداك"];
+
+function goNextFromIntro() {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.remove("hidden");
+}
+
+let scale = 1;
+function makeYesBigger() {
+  scale += 0.2;
+  document.getElementById("yesBtn").style.transform = "scale(" + scale + ")";
+}
+
+function goPage3() {
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.remove("hidden");
+  createHearts();
+}
+
+function goPage4() {
+  document.getElementById("page3").classList.add("hidden");
+  document.getElementById("page4").classList.remove("hidden");
+}
+
+function goPage5() {
+  document.getElementById("page4").classList.add("hidden");
+  document.getElementById("page5").classList.remove("hidden");
+  createFlyingWords();
+}
+
+function createHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 4 + 3) + "s";
+    heart.textContent = "❤️";
+    document.getElementById("page3").appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }, 200);
+}
+
+function createFlyingWords() {
+  setInterval(() => {
+    const word = document.createElement("div");
+    word.className = "word";
+    word.style.left = Math.random() * 100 + "vw";
+    word.style.fontSize = (Math.random() * 25 + 15) + "px";
+    word.style.animationDuration = (Math.random() * 4 + 3) + "s";
+    word.textContent = words[Math.floor(Math.random() * words.length)];
+    document.getElementById("page5").appendChild(word);
+    setTimeout(() => word.remove(), 7000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
